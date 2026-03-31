@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>moovmore</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #f3e5f5);
+      width: 300px;
+      height: 150px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .progress {
+      height: 3px;
+      background: linear-gradient(90deg, #66bb6a, #ab47bc);
+      width: 100%;
+      transform-origin: left;
+      animation: drain 8s linear forwards;
+    }
+
+    @keyframes drain {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .icon {
+      font-size: 36px;
+      animation: bounce 1s ease infinite alternate;
+      flex-shrink: 0;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-4px); }
+    }
+
+    .text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ab47bc;
+    }
+
+    .text h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2e2e2e;
+    }
+
+    .text p {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    .next {
+      font-size: 11px;
+      color: #ab47bc;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 14px;
+      color: #bbb;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .close:hover { color: #888; }
+  </style>
+</head>
+<body>
+  <div class="progress"></div>
+  <div class="content">
+    <div class="icon">🏃‍♀️</div>
+    <div class="text">
+      <span class="brand">moovmore</span>
+      <h2>Time to move!</h2>
+      <p>Stand up, stretch, take a walk.</p>
+      <p class="next" id="nextReminder"></p>
+    </div>
+  </div>
+  <button class="close" onclick="window.close()">✕</button>
+
+  <script src="notification-script.js"></script>
+</body>
+</html>

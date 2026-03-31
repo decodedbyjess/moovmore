@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>moovmore</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      width: 240px;
+      background: linear-gradient(160deg, #f3e5f5, #e8f5e9);
+      color: #2e2e2e;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .header .emoji { font-size: 22px; }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #7b1fa2, #388e3c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .preset {
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset:hover {
+      border-color: #ab47bc;
+      color: #ab47bc;
+    }
+
+    .preset.active {
+      background: #ab47bc;
+      border-color: #ab47bc;
+      color: white;
+      font-weight: 600;
+    }
+
+    #customInput {
+      margin-top: 6px;
+      display: none;
+    }
+
+    #customInput input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      background: white;
+      color: #2e2e2e;
+    }
+
+    #customInput input:focus {
+      border-color: #ab47bc;
+    }
+
+    #customInput input::placeholder {
+      color: #bbb;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    #startBtn {
+      background: linear-gradient(135deg, #66bb6a, #43a047);
+      color: white;
+    }
+
+    #stopBtn {
+      background: #ede7f6;
+      color: #7b1fa2;
+    }
+
+    #testBtn {
+      margin-top: 8px;
+      width: 100%;
+      background: white;
+      color: #ab47bc;
+      border: 1.5px solid #ce93d8;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #testBtn:hover { background: #f3e5f5; }
+
+    #status {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    #status.active {
+      color: #43a047;
+      font-weight: 600;
+    }
+
+    #status.error { color: #e53935; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="emoji">🏃‍♀️</span>
+    <h1>moovmore</h1>
+  </div>
+
+  <p class="label">Remind me every</p>
+
+  <div class="presets">
+    <button class="preset" data-minutes="30">30 min</button>
+    <button class="preset" data-minutes="60">1 hr</button>
+    <button class="preset" data-minutes="90">90 min</button>
+    <button class="preset" id="customBtn">Custom</button>
+  </div>
+
+  <div id="customInput">
+    <input type="number" id="minutes" min="1" max="480" placeholder="enter minutes" />
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="startBtn">Start</button>
+    <button class="btn" id="stopBtn">Stop</button>
+  </div>
+
+  <button id="testBtn">✨ Test it now</button>
+
+  <p id="status">Not running</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

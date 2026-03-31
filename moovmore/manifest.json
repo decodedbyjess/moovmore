@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "moovmore",
+  "version": "1.0",
+  "description": "Reminds you to get up and move during your work day.",
+  "permissions": ["alarms", "storage", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "moovmore"
+  }
+}
